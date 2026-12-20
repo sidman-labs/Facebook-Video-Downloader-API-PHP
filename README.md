@@ -17,13 +17,13 @@ Single-file PHP REST API that returns Facebook video download links (SD/HD) as J
 Any language that can make an HTTP request can use it.
 
 ## Setup
-1. Upload `api.php` to any PHP 7.4+ host (needs the `curl` extension).
-2. (Optional) copy `config.example.php` to `config.local.php` and set your keys, or use environment variables.
+1. Upload the `api/` folder (`api/v1.php`) to any PHP 7.4+ host (needs the `curl` extension).
+2. (Optional) copy `config.example.php` to `config.local.php` (in the repo root, next to the `api/` folder) and set your keys, or use environment variables.
 3. If no `API_KEYS` are set, the API is open but rate-limited (30 req/min per IP).
 
 ## Request
-`GET /api.php?url=<facebook_url>`  
-`POST /api.php` with form field `url` or JSON `{"url": "..."}`
+`GET /api/v1.php?url=<facebook_url>`  
+`POST /api/v1.php` with form field `url` or JSON `{"url": "..."}`
 
 Auth (only if keys are configured): `X-API-Key: KEY` or `Authorization: Bearer KEY`
 
@@ -63,7 +63,7 @@ Error:
 
 **cURL**
 ```bash
-curl -G "https://yourdomain.com/api.php" \
+curl -G "https://yourdomain.com/api/v1.php" \
   --data-urlencode "url=https://www.facebook.com/watch?v=123456789" \
   -H "X-API-Key: YOUR_KEY"
 ```
@@ -71,7 +71,7 @@ curl -G "https://yourdomain.com/api.php" \
 **Python**
 ```python
 import requests
-r = requests.get("https://yourdomain.com/api.php",
+r = requests.get("https://yourdomain.com/api/v1.php",
                  params={"url": "https://www.facebook.com/watch?v=123456789"},
                  headers={"X-API-Key": "YOUR_KEY"}, timeout=30)
 print(r.json()["data"]["links"])
@@ -79,7 +79,7 @@ print(r.json()["data"]["links"])
 
 **JavaScript / Node 18+**
 ```js
-const u = new URL("https://yourdomain.com/api.php");
+const u = new URL("https://yourdomain.com/api/v1.php");
 u.searchParams.set("url", "https://www.facebook.com/watch?v=123456789");
 const res = await fetch(u, { headers: { "X-API-Key": "YOUR_KEY" } });
 console.log((await res.json()).data.links);
@@ -87,7 +87,7 @@ console.log((await res.json()).data.links);
 
 **PHP**
 ```php
-$ch = curl_init("https://yourdomain.com/api.php?url=" . urlencode($fbUrl));
+$ch = curl_init("https://yourdomain.com/api/v1.php?url=" . urlencode($fbUrl));
 curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_HTTPHEADER => ["X-API-Key: YOUR_KEY"]]);
 $data = json_decode(curl_exec($ch), true);
 ```
@@ -96,14 +96,14 @@ $data = json_decode(curl_exec($ch), true);
 ```java
 HttpClient c = HttpClient.newHttpClient();
 HttpRequest req = HttpRequest.newBuilder()
-    .uri(URI.create("https://yourdomain.com/api.php?url=" + URLEncoder.encode(fbUrl, UTF_8)))
+    .uri(URI.create("https://yourdomain.com/api/v1.php?url=" + URLEncoder.encode(fbUrl, UTF_8)))
     .header("X-API-Key", "YOUR_KEY").build();
 System.out.println(c.send(req, HttpResponse.BodyHandlers.ofString()).body());
 ```
 
 **Go**
 ```go
-req, _ := http.NewRequest("GET", "https://yourdomain.com/api.php?url="+url.QueryEscape(fbURL), nil)
+req, _ := http.NewRequest("GET", "https://yourdomain.com/api/v1.php?url="+url.QueryEscape(fbURL), nil)
 req.Header.Set("X-API-Key", "YOUR_KEY")
 resp, _ := http.DefaultClient.Do(req)
 defer resp.Body.Close()
@@ -115,12 +115,12 @@ fmt.Println(string(body))
 ```csharp
 var http = new HttpClient();
 http.DefaultRequestHeaders.Add("X-API-Key", "YOUR_KEY");
-var json = await http.GetStringAsync($"https://yourdomain.com/api.php?url={Uri.EscapeDataString(fbUrl)}");
+var json = await http.GetStringAsync($"https://yourdomain.com/api/v1.php?url={Uri.EscapeDataString(fbUrl)}");
 ```
 
 **POST JSON**
 ```bash
-curl -X POST https://yourdomain.com/api.php \
+curl -X POST https://yourdomain.com/api/v1.php \
   -H "Content-Type: application/json" -H "X-API-Key: YOUR_KEY" \
   -d '{"url":"https://fb.watch/abc123/"}'
 ```
@@ -148,7 +148,7 @@ Ways to help:
 - 📚 Improve the docs or add client examples for more languages
 
 Guidelines:
-- Keep `api.php` a single, dependency-free file
+- Keep `api/v1.php` a single, dependency-free file
 - Never commit real API keys or secrets
 - Keep the JSON response format backward compatible
 
