@@ -152,6 +152,10 @@ Guidelines:
 - Never commit real API keys or secrets
 - Keep the JSON response format backward compatible
 
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
+
 ## 🧑‍💻 Credits
 
 * Author: Saieed Rahman
