@@ -1,5 +1,6 @@
 <?php
-// Copy to config.local.php (it is git-ignored). Environment variables override these values.
+// Copy to config.local.php in the project root, next to the api/ folder
+// (it is git-ignored). Environment variables override these values.
 return [
     'API_KEYS'             => 'key_one,key_two',   // comma separated; leave empty for open (rate-limited) mode
     'RAPIDAPI_PROXY_SECRET'=> '',                  // optional
