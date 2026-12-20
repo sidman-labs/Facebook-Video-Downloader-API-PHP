@@ -33,14 +33,14 @@ php -S localhost:8000                    # PHP 7.4+ with the curl extension
 Test it:
 
 ```bash
-curl -G "http://localhost:8000/api.php" \
+curl -G "http://localhost:8000/api/v1.php" \
   --data-urlencode "url=https://www.facebook.com/watch?v=123456789"
 ```
 
 Check syntax before committing:
 
 ```bash
-php -l api.php
+php -l api/v1.php
 ```
 
 ## Pull request workflow
@@ -67,7 +67,7 @@ php -l api.php
 
 ## Project rules
 
-- **Single file.** Keep `api.php` self-contained with no Composer or external dependencies.
+- **Single file.** Keep `api/v1.php` self-contained with no Composer or external dependencies.
 - **Backward compatible.** Do not rename or remove existing JSON fields or error codes. New fields are fine.
 - **PHP 7.4+ compatible.** Avoid syntax that requires PHP 8 (e.g. `match`, `never`, named arguments, `str_contains`).
 - **Secure by default.** No hard-coded secrets. Validate all input. Never add features that fetch arbitrary non-Facebook URLs.
